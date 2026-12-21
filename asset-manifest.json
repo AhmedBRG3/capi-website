@@ -1,20 +1,20 @@
 {
   "files": {
     "main.css": "/static/css/main.c1317f5a.css",
-    "main.js": "/static/js/main.25210a41.js",
+    "main.js": "/static/js/main.465f696a.js",
     "static/media/jolee.mp4": "/static/media/jolee.76753d70821d0f0fec1b.mp4",
     "static/media/hero-poster.jpg": "/static/media/hero-poster.752906ae5fdfce189409.jpg",
     "static/media/ksaFlag.webp": "/static/media/ksaFlag.36d244029129ac92c718.webp",
-    "static/media/logo1.webp": "/static/media/logo1.b83746da311863586460.webp",
+    "static/media/logo1.webp": "/static/media/logo-capi-global.c96eb0d5ab705569981e.webp",
     "static/media/egyptFlag.webp": "/static/media/egyptFlag.17fbd26696ad25e11dbd.webp",
     "static/media/uaeFlag.webp": "/static/media/uaeFlag.4e8092f7413f6f36c169.webp",
     "index.html": "/index.html",
     "static/media/nova.svg": "/static/media/nova.7c71ff3d1bb60fed9061d6f86a1f5a18.svg",
     "main.c1317f5a.css.map": "/static/css/main.c1317f5a.css.map",
-    "main.25210a41.js.map": "/static/js/main.25210a41.js.map"
+    "main.465f696a.js.map": "/static/js/main.465f696a.js.map"
   },
   "entrypoints": [
     "static/css/main.c1317f5a.css",
-    "static/js/main.25210a41.js"
+    "static/js/main.465f696a.js"
   ]
 }
