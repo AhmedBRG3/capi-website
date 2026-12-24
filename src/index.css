@@ -1,0 +1,71 @@
+:root {
+  --navy-950: #070f20;
+  --navy-900: #0b1730;
+  --navy-800: #112243;
+  --navy-700: #1a3160;
+  --gold: #ad8f58;
+  --gold-light: #d8bd86;
+  --ink: #e9edf5;
+  --muted: #9aa7bf;
+  --line: rgba(216, 189, 134, 0.22);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: "Manrope", "Cairo", system-ui, sans-serif;
+}
+body.arabic, [dir="rtl"] { --font: "Cairo", "Manrope", system-ui, sans-serif; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--navy-950);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.7;
+}
+img { max-width: 100%; }
+a { color: inherit; }
+.main-content { overflow-x: hidden; width: 100%; }
+::selection { background: var(--gold); color: var(--navy-950); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.95rem 2rem; font: 700 0.95rem var(--font);
+  letter-spacing: 0.04em; text-decoration: none; cursor: pointer;
+  border: 1.5px solid var(--gold); transition: all 0.35s var(--ease);
+}
+.btn-gold { background: var(--gold); color: var(--navy-950); }
+.btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-3px); }
+.btn-ghost { background: transparent; color: #fff; }
+.btn-ghost:hover { background: rgba(216,189,134,.12); transform: translateY(-3px); }
+
+/* Shared section heading: big title with gold bar */
+.section-heading, .about-title, .sectors-title, .companies-title, .contact-title {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 800; line-height: 1.1; margin: 0 0 3rem;
+  text-transform: uppercase; letter-spacing: 0.02em; color: #fff;
+  position: relative; padding-bottom: 1.4rem;
+}
+body.arabic .about-title, body.arabic .sectors-title, body.arabic .companies-title, body.arabic .contact-title { text-transform: none; letter-spacing: 0; }
+.about-title::after, .sectors-title::after, .companies-title::after, .contact-title::after {
+  content: ""; position: absolute; inset-inline-start: 0; bottom: 0;
+  width: 84px; height: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+
+/* ---------- mobile polish ---------- */
+@media (max-width: 600px) {
+  body { font-size: 15.5px; }
+  .about-title, .sectors-title, .companies-title, .contact-title { margin-bottom: 2rem; font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .about-text:first-of-type { font-size: 1.12rem; }
+  .about-section { padding: 1.6rem; }
+  .contact-form { padding: 1.3rem; }
+  .form-button { width: 100%; justify-self: stretch; }
+  .sector-card { padding: 1.6rem; }
+  .sector-name { font-size: 1.6rem; }
+  .hero-inner { padding-top: 7rem; }
+  .hero-actions .btn { width: 100%; }
+  .hero-text { max-width: none; font-size: clamp(2.4rem, 12vw, 3.4rem); }
+  .location { padding: 1.6rem 1rem; }
+  .footer-container { padding-top: 3rem; }
+  .marquee { margin-top: -.6rem; }
+}

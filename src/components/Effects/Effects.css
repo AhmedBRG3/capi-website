@@ -1,0 +1,25 @@
+.scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 300; transform-origin: left; background: linear-gradient(90deg, var(--gold), var(--gold-light), #fff); }
+[dir="rtl"] .scroll-progress { transform-origin: right; }
+.cursor-glow {
+  position: fixed; top: 0; left: 0; width: 500px; height: 500px; z-index: 1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle, rgba(173,143,88,.13), transparent 62%); mix-blend-mode: screen;
+}
+@media (hover: none), (pointer: coarse) { .cursor-glow { display: none; } }
+
+.marquee { position: relative; overflow: hidden; background: var(--gold); color: var(--navy-950); border-block: 1px solid var(--gold-light); transform: rotate(-1.2deg) scale(1.03); margin: -1.4rem 0 2rem; z-index: 2; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-row { display: flex; align-items: center; }
+.marquee-item { display: inline-flex; align-items: center; gap: 2.2rem; padding: 1.15rem 2.2rem 1.15rem 0; font-weight: 800; font-size: clamp(1.1rem, 2.2vw, 1.6rem); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; font-family: var(--font); }
+.marquee-dot { width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--navy-950); display: inline-block; box-shadow: 8px 0 0 -3px var(--navy-950); margin-inline-end: 8px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* heading gold bar grows on reveal */
+.about-title::after, .sectors-title::after, .companies-title::after, .contact-title::after { transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease) .3s; }
+[dir="rtl"] .about-title::after, [dir="rtl"] .sectors-title::after, [dir="rtl"] .companies-title::after, [dir="rtl"] .contact-title::after { transform-origin: right; }
+.in-view.about-title::after, .in-view.sectors-title::after, .in-view.companies-title::after, .in-view.contact-title::after { transform: scaleX(1); }
+
+/* staggered reveal for non-framer blocks */
+.rv { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity .9s var(--ease), transform .9s var(--ease), box-shadow .4s, border-color .4s; transition-delay: calc(var(--i, 0) * .12s); }
+.rv.in-view { opacity: 1; transform: none; }
+.rv.in-view:hover { transition-delay: 0s; }

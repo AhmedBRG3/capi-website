@@ -1,0 +1,97 @@
+{
+  "hero": {
+    "heroText": "Tailored Solutions for A Dynamic World",
+    "cta_about": "Discover CAPI",
+    "cta_contact": "Get in touch"
+  },
+  "about": {
+    "title": "Our Story Begins Here...",
+    "text1": "CAPI was founded with a clear vision and a strong mission: to deliver industry excellence with real impact. From the very beginning, we established operations across the UAE, Saudi Arabia and Egypt, committed to outstanding services in business solutions and marketing & advertising. Despite economic downturns and fierce competition, we have thrived and built a strong reputation across the region.",
+    "text2": "Driven by resilience, strategic foresight and innovation, we keep expanding what we offer: sales and business development, IT and HR solutions, auditing, supply chain and logistics, creative services, web and mobile development, and digital and traditional advertising.",
+    "text3": "Throughout our journey, CAPI has stayed committed to empowering youth through career development programs, training and mentorship. Our PR and legal advisory services support regulatory compliance, business transparency and brand reputation management.",
+    "text4": "Today, CAPI stands as a beacon of innovation, integrity and social responsibility, driving sustainable growth across the region. Our client-focused approach and customized business solutions make us a trusted partner for companies that want to grow.",
+    "mission": {
+      "title": "Our Mission",
+      "text1": "At CAPI, our mission is to be a trusted leader in business solutions and performance-driven marketing. We are dedicated to delivering excellence, fostering sustainable business growth and embracing innovations that drive efficiency, profitability and long-term success.",
+      "text2": "We empower businesses through strategic marketing campaigns, creative services and AI-powered software solutions that unlock their full market potential.",
+      "text3": "With a client-first approach, we exceed expectations by offering tailored solutions, maintaining business integrity and building strong community and industry partnerships.",
+      "text4": "Join us in shaping a future of success, where innovation meets impact and business meets opportunity."
+    },
+    "vision": {
+      "title": "Our Vision",
+      "text1": "At CAPI, our vision is to be the forefront leader in business solutions and digital marketing innovation, setting the standard for excellence, industry leadership and technological advancement.",
+      "text2": "We aspire to keep pushing boundaries, leverage cutting-edge technology and build collaborative partnerships that create lasting value for our clients, partners and communities, through data-driven strategies and AI-powered solutions.",
+      "text3": "Through unwavering dedication to integrity, high-quality service and customer satisfaction, we are committed to making a meaningful impact on the industries we serve.",
+      "text4": "Join us in creating a future of excellence and growth, where innovation and integrity meet for the greater good."
+    },
+    "read_more": "Read More",
+    "read_less": "Read Less"
+  },
+  "sectors": {
+    "title": "OUR SECTORS",
+    "items": [
+      {
+        "title": "Business Solutions",
+        "description": "CAPI delivers tailored business solutions, from market analysis and strategic planning to process optimization, across the UAE, Saudi Arabia and Egypt.",
+        "tags": [
+          "Sales & Business Development",
+          "IT Solutions",
+          "Human Resources",
+          "Auditing Services",
+          "Supply Chain & Logistics",
+          "Public Relations",
+          "Legal Business Consultation"
+        ]
+      },
+      {
+        "title": "Marketing & Advertising",
+        "description": "Digital and traditional marketing that builds strong brands, raises awareness and engages the right audiences.",
+        "tags": [
+          "Creative Services",
+          "Web & Mobile Development",
+          "Digital Marketing",
+          "Traditional Advertising",
+          "Event Marketing",
+          "CRM & Strategic Planning"
+        ]
+      }
+    ],
+    "cta": "Contact us",
+    "subtitle": "Two focused practices, one standard of excellence across the UAE, Saudi Arabia and Egypt.",
+    "services": "Key services"
+  },
+  "companies": {
+    "where_are_we": "WHERE ARE WE?",
+    "our_companies": "OUR COMPANIES",
+    "countries": {
+      "egypt": "EGY.",
+      "ksa": "KSA",
+      "uae": "U.A.E"
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "email": "info@capi.group",
+    "form": {
+      "full_name": "Full Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "subject": "Subject",
+      "message": "Your Message",
+      "submit": "Submit"
+    }
+  },
+  "footer": {
+    "text": "Welcome to CAPI, your premier destination for excellence in business solutions, marketing & advertising, web & mobile development, and public relations.",
+    "contacts": {
+      "title": "CONTACTS",
+      "phone": "01212220604 - 01212220605",
+      "email": "info@capi.group"
+    },
+    "created_by": "This website was created by"
+  },
+  "seo": {
+    "title": "CAPI | Business Solutions & Marketing in UAE, KSA & Egypt",
+    "description": "CAPI delivers business solutions, marketing and advertising, and web and mobile development across the UAE, Saudi Arabia and Egypt."
+  }
+}

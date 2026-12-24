@@ -1,0 +1,51 @@
+.navbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  display: flex; align-items: center; gap: 2rem;
+  padding: 1.3rem clamp(1.25rem, 5vw, 4rem);
+  transition: background .4s, padding .4s, box-shadow .4s, backdrop-filter .4s;
+}
+.navbar.scrolled, .navbar.open {
+  background: rgba(7, 15, 32, 0.82); backdrop-filter: blur(14px);
+  padding-block: .7rem; box-shadow: 0 1px 0 var(--line);
+}
+.logo img { height: 54px; width: auto; display: block; transition: height .4s; }
+.navbar.scrolled .logo img { height: 42px; }
+.nav-links { list-style: none; display: flex; gap: 2.4rem; margin: 0 auto; padding: 0; }
+.nav-links a {
+  position: relative; cursor: pointer; text-decoration: none; color: var(--ink);
+  font-weight: 600; font-size: .92rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: .4rem 0; transition: color .3s;
+}
+body.arabic .nav-links a { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.nav-links a::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
+}
+[dir="rtl"] .nav-links a::after { transform-origin: right; }
+.nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.lang-btn {
+  background: transparent; color: var(--gold-light); border: 1.5px solid var(--gold);
+  padding: .5rem 1.2rem; font: 700 .85rem var(--font); cursor: pointer; transition: all .3s;
+}
+.lang-btn:hover { background: var(--gold); color: var(--navy-950); }
+.burger { display: none; background: none; border: 0; padding: .4rem; cursor: pointer; flex-direction: column; gap: 5px; }
+.burger span { width: 26px; height: 2px; background: #fff; transition: transform .3s, opacity .3s; }
+.navbar.open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navbar.open .burger span:nth-child(2) { opacity: 0; }
+.navbar.open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 860px) {
+  .navbar { gap: .8rem; }
+  .lang-btn { margin-inline-start: auto; }
+  .burger { display: flex; }
+  .nav-links {
+    position: absolute; inset: 100% 0 auto 0; flex-direction: column; gap: 0; margin: 0;
+    background: rgba(7, 15, 32, .97); max-height: 0; overflow: hidden; transition: max-height .45s var(--ease);
+  }
+  .navbar.open .nav-links { max-height: 340px; }
+  .nav-links li { border-top: 1px solid var(--line); }
+  .nav-links a { display: block; padding: 1.1rem 1.5rem; }
+  .nav-links a::after { display: none; }
+}

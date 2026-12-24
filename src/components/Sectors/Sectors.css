@@ -1,0 +1,72 @@
+.sectors-container {
+  position: relative; overflow: hidden;
+  padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem);
+  background:
+    radial-gradient(700px 380px at 10% 0%, rgba(173,143,88,.14), transparent 70%),
+    linear-gradient(180deg, var(--navy-950), var(--navy-900) 50%, var(--navy-950));
+  border-block: 1px solid var(--line);
+}
+.sectors-inner { max-width: 1180px; margin: 0 auto; }
+.sectors-title { margin-bottom: 1.4rem; }
+.sectors-subtitle { margin: 0 0 3.5rem; max-width: 56ch; font-size: 1.15rem; color: var(--muted); }
+.sectors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+
+.sector-card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  padding: clamp(2rem, 3.5vw, 3.2rem);
+  background: linear-gradient(165deg, var(--navy-800) 0%, var(--navy-900) 70%);
+  border: 1px solid var(--line); border-top: 4px solid var(--gold);
+  transition: transform .5s var(--ease), box-shadow .5s, border-color .5s;
+}
+.sector-card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+.sector-watermark {
+  position: absolute; inset-block-start: -.15em; inset-inline-end: .1em; font-size: clamp(7rem, 14vw, 11rem);
+  font-weight: 800; line-height: 1; color: rgba(173,143,88,.08); pointer-events: none; user-select: none;
+}
+.sector-icon-wrap {
+  width: 64px; height: 64px; display: grid; place-items: center; margin-bottom: 1.8rem;
+  color: var(--gold-light); border: 1px solid var(--gold); background: rgba(173,143,88,.1);
+  transition: background .4s, color .4s;
+}
+.sector-icon-wrap svg { width: 30px; height: 30px; }
+.sector-card:hover .sector-icon-wrap { background: var(--gold); color: var(--navy-950); }
+.sector-name { margin: 0 0 1rem; font-size: clamp(1.7rem, 2.8vw, 2.3rem); font-weight: 800; line-height: 1.15; color: #fff; }
+.sector-desc { margin: 0 0 2rem; color: var(--muted); font-size: 1.05rem; }
+.sector-services-title {
+  margin: 0 0 1.1rem; padding-top: 1.6rem; border-top: 1px solid var(--line);
+  font-size: .8rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light);
+}
+body.arabic .sector-services-title { letter-spacing: 0; font-size: .95rem; text-transform: none; }
+.sector-list { list-style: none; margin: 0 0 2.4rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .85rem 1.5rem; }
+.sector-list li { position: relative; padding-inline-start: 1.7rem; color: var(--ink); font-weight: 500; font-size: .98rem; line-height: 1.45; }
+.sector-list li::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: .35em; width: 11px; height: 6px;
+  border-inline-start: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(-45deg);
+}
+[dir="rtl"] .sector-list li::before { transform: rotate(45deg) scaleX(-1); }
+.sector-cta {
+  margin-top: auto; align-self: flex-start; cursor: pointer; text-decoration: none; color: #fff;
+  font-weight: 700; letter-spacing: .04em; padding-bottom: 4px; border-bottom: 2px solid var(--gold);
+  transition: color .3s, gap .3s;
+}
+.sector-cta span { display: inline-block; transition: transform .3s var(--ease); }
+.sector-cta:hover { color: var(--gold-light); }
+.sector-cta:hover span { transform: translateX(6px); }
+[dir="rtl"] .sector-cta span { transform: scaleX(-1); }
+[dir="rtl"] .sector-cta:hover span { transform: scaleX(-1) translateX(6px); }
+@media (max-width: 900px) { .sectors-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .sector-list { grid-template-columns: 1fr; } }
+
+/* spotlight follows the cursor */
+.sector-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(216,189,134,.18), transparent 60%);
+}
+.sector-card:hover::after { opacity: 1; }
+.sector-card > * { position: relative; z-index: 1; }
+.sector-card > .sector-watermark { position: absolute; z-index: 0; }
+.sector-card:hover .sector-watermark { color: rgba(173,143,88,.16); transform: translateY(8px); }
+.sector-watermark { transition: color .5s, transform .6s var(--ease); }
+.sector-list li { transition: transform .35s var(--ease), color .3s; }
+.sector-list li:hover { transform: translateX(6px); color: var(--gold-light); }
+[dir="rtl"] .sector-list li:hover { transform: translateX(-6px); }
