@@ -1,0 +1,28 @@
+.companies-container { max-width: 1280px; margin: 0 auto; padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem); }
+.loaction-background { position: relative; margin-bottom: 6rem; }
+.background-overlay { display: none; }
+.locations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.location {
+  display: flex; flex-direction: column; align-items: center; gap: 1.2rem; padding: 2.6rem 1rem;
+  background: linear-gradient(160deg, var(--navy-800), var(--navy-900)); border: 1px solid var(--line);
+  cursor: default; transition: transform .4s var(--ease), border-color .4s;
+}
+.location:hover { transform: translateY(-6px); border-color: var(--gold); }
+.location img { width: 96px; height: 64px; object-fit: cover; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.location p { margin: 0; font-size: 1.4rem; font-weight: 800; letter-spacing: .14em; color: #fff; }
+.company-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 340px)); justify-content: center; gap: 1.4rem; }
+.company-grid a {
+  display: grid; place-items: center; aspect-ratio: 16 / 10; padding: 2.2rem; background: #fff;
+  border-bottom: 4px solid transparent; transition: transform .4s var(--ease), border-color .4s, box-shadow .4s;
+}
+.company-grid a:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 22px 50px rgba(0,0,0,.5); }
+.company-logo { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .5s var(--ease); }
+.company-logo.zoom { transform: scale(1.12); }
+@media (max-width: 640px) { .locations { grid-template-columns: 1fr; } }
+
+/* Nova logo stands alone: no tile behind it */
+.company-grid a { aspect-ratio: auto; padding: 1rem; background: none; border: 0; }
+.company-grid a:hover { box-shadow: none; }
+.company-grid .company-logo { display: block; width: 100%; height: auto; max-height: none; }
+.company-grid a:hover .company-logo { filter: drop-shadow(0 12px 28px rgba(193,39,45,.5)); }
+.company-grid .company-logo { transition: filter .4s, transform .5s var(--ease); }
