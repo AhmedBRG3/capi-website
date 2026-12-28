@@ -1,0 +1,32 @@
+.contact-form { display: grid; gap: 1.2rem; padding: 2.6rem; background: var(--navy-900); border: 1px solid var(--line); border-top: 4px solid var(--gold); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.form-input, .form-textarea {
+  width: 100%; padding: 1rem 1.1rem; font: 500 1rem var(--font); color: #fff;
+  background: var(--navy-950); border: 1px solid rgba(255,255,255,.12); border-radius: 0; outline: none;
+  transition: border-color .3s, box-shadow .3s;
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+.form-input:focus, .form-textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(173,143,88,.2); }
+.form-textarea { min-height: 150px; resize: vertical; }
+.form-button {
+  justify-self: start; padding: 1rem 2.8rem; font: 800 .95rem var(--font); letter-spacing: .08em; cursor: pointer;
+  color: var(--navy-950); background: var(--gold); border: 0; transition: background .3s;
+}
+.form-button:hover { background: var(--gold-light); }
+.contact-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.field { display: grid; gap: .45rem; }
+.field > span { font-size: .85rem; font-weight: 700; letter-spacing: .06em; color: var(--gold-light); }
+select.form-input { appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+select.form-input option { color: #000; }
+.form-button:disabled { opacity: .6; cursor: wait; }
+.form-error { margin: 0; padding: .9rem 1.1rem; border: 1px solid #e5484d; background: rgba(229,72,77,.1); color: #fff; }
+.form-error a { color: var(--gold-light); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-done h2 { margin: 0 0 .6rem; color: #fff; font-size: 1.6rem; }
+.contact-done p { margin: 0 0 1.6rem; color: var(--ink); }
+.contact-aside { display: grid; gap: 1.4rem; }
+.contact-email { color: #fff; font-weight: 800; font-size: 1.2rem; text-decoration: none; border-bottom: 2px solid var(--gold); justify-self: start; }
+.contact-email:hover { color: var(--gold-light); }
+@media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } }

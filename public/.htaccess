@@ -1,11 +1,13 @@
 Options -MultiViews
+DirectoryIndex index.html index.php
 RewriteEngine On
 
 # Force HTTPS
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Send every non-file request to index.html (React Router)
+# Each page has its own folder with an index.html (written by scripts/seo.js).
+# Anything else that is not a real file or folder goes to the app, which shows its 404 page.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [QSA,L]

@@ -35,3 +35,11 @@ body.arabic .hero-text { max-width: 16ch; line-height: 1.25; letter-spacing: 0; 
 .hero-scroll span { position: absolute; top: 8px; left: 50%; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--gold-light); animation: wheel 1.8s infinite; }
 @keyframes wheel { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(16px); } }
 @media (max-width: 700px) { .hero-rings { opacity: .5; } .hero-scroll { display: none; } }
+
+/* CAPI Group home hero: longer headline, intro line and text link */
+.hero-text { max-width: 19ch; font-size: clamp(2.4rem, 5.8vw, 5rem); line-height: 1.06; margin-bottom: 1.8rem; }
+.hero-intro { margin: 0 0 2.4rem; max-width: 56ch; font-size: clamp(1.08rem, 1.7vw, 1.3rem); color: var(--ink); opacity: .9; }
+.hero-actions { align-items: center; gap: 1rem 1.8rem; }
+.hero-link { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 3px; transition: color .3s; }
+.hero-link:hover { color: var(--gold-light); }
+@media (max-width: 600px) { .hero-text { font-size: clamp(2.1rem, 9vw, 2.8rem); } }

@@ -1,15 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://capi-global.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://capi-global.com/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://capi-global.com/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://capi-global.com/"/>
   </url>
   <url>
-    <loc>https://capi-global.com/?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://capi-global.com/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://capi-global.com/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://capi-global.com/"/>
+    <loc>https://capi-global.com/who-we-are/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/who-we-are/values-and-culture/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/what-we-do/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/what-we-do/founders/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/what-we-do/nexus/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/what-we-do/nova/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/our-thinking/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/our-thinking/before-you-sign/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/our-thinking/which-legal-structure/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/our-thinking/first-year-compliance/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/our-thinking/when-every-decision-waits/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/our-thinking/before-you-buy-a-crm/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/our-thinking/how-to-brief-an-exhibition-stand/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/our-thinking/the-week-after-the-event/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/faq/</loc>
+  </url>
+  <url>
+    <loc>https://capi-global.com/contact/</loc>
   </url>
 </urlset>

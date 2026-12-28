@@ -16,7 +16,6 @@
   font-weight: 600; font-size: .92rem; letter-spacing: .08em; text-transform: uppercase;
   padding: .4rem 0; transition: color .3s;
 }
-body.arabic .nav-links a { text-transform: none; letter-spacing: 0; font-size: 1rem; }
 .nav-links a::after {
   content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px;
   background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
@@ -25,27 +24,30 @@ body.arabic .nav-links a { text-transform: none; letter-spacing: 0; font-size: 1
 .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
 .nav-links a:hover::after { transform: scaleX(1); }
 
-.lang-btn {
-  background: transparent; color: var(--gold-light); border: 1.5px solid var(--gold);
-  padding: .5rem 1.2rem; font: 700 .85rem var(--font); cursor: pointer; transition: all .3s;
+.nav-cta {
+  color: var(--navy-950); background: var(--gold); border: 1.5px solid var(--gold); text-decoration: none;
+  padding: .55rem 1.2rem; font: 800 .82rem var(--font); letter-spacing: .06em; white-space: nowrap; transition: all .3s;
 }
-.lang-btn:hover { background: var(--gold); color: var(--navy-950); }
+.nav-cta:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
 .burger { display: none; background: none; border: 0; padding: .4rem; cursor: pointer; flex-direction: column; gap: 5px; }
 .burger span { width: 26px; height: 2px; background: #fff; transition: transform .3s, opacity .3s; }
 .navbar.open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .navbar.open .burger span:nth-child(2) { opacity: 0; }
 .navbar.open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 860px) {
+@media (max-width: 1020px) {
   .navbar { gap: .8rem; }
-  .lang-btn { margin-inline-start: auto; }
+  .nav-cta { margin-inline-start: auto; }
   .burger { display: flex; }
   .nav-links {
     position: absolute; inset: 100% 0 auto 0; flex-direction: column; gap: 0; margin: 0;
-    background: rgba(7, 15, 32, .97); max-height: 0; overflow: hidden; transition: max-height .45s var(--ease);
+    background: var(--navy-950); max-height: 0; overflow: hidden; transition: max-height .45s var(--ease);
   }
   .navbar.open .nav-links { max-height: 340px; }
+
   .nav-links li { border-top: 1px solid var(--line); }
   .nav-links a { display: block; padding: 1.1rem 1.5rem; }
   .nav-links a::after { display: none; }
 }
+@media (max-width: 480px) { .nav-cta { padding: .45rem .7rem; font-size: .72rem; } .logo img { height: 44px; } }

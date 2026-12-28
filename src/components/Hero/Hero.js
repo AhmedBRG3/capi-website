@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { useTranslation } from "react-i18next";
-import { Link } from "react-scroll";
+import { Link } from "react-router-dom";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import "./Hero.css";
 import poster from "../../assets/hero-poster.jpg";
@@ -25,9 +24,8 @@ const Rings = () => {
   );
 };
 
-const Hero = () => {
+const Hero = ({ eyebrow, title, intro, button, link }) => {
   const videoRef = useRef(null);
-  const { t } = useTranslation();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 60, damping: 18 });
@@ -46,7 +44,8 @@ const Hero = () => {
     my.set(e.clientY / window.innerHeight - 0.5);
   };
 
-  const words = t("hero.heroText").split(" ");
+  const words = title.split(" ");
+  const after = 0.3 + words.length * 0.06;
 
   return (
     <header className="hero" onMouseMove={onMove}>
@@ -65,9 +64,9 @@ const Hero = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.9, delay: 0.1, ease }}
         >
-          CAPI
+          {eyebrow}
         </motion.span>
-        <h1 className="hero-text" aria-label={t("hero.heroText")}>
+        <h1 className="hero-text" aria-label={title}>
           {words.map((w, i) => (
             <React.Fragment key={i}>
             <span className="word-mask" aria-hidden="true">
@@ -75,7 +74,7 @@ const Hero = () => {
                 className="word"
                 initial={{ y: "110%", rotate: 4 }}
                 animate={{ y: 0, rotate: 0 }}
-                transition={{ duration: 1, delay: 0.3 + i * 0.12, ease }}
+                transition={{ duration: 1, delay: 0.3 + i * 0.06, ease }}
               >
                 {w}
               </motion.span>
@@ -83,18 +82,28 @@ const Hero = () => {
             </React.Fragment>
           ))}
         </h1>
+        <motion.p
+          className="hero-intro"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: after, ease }}
+        >
+          {intro}
+        </motion.p>
         <motion.div
           className="hero-actions"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.3 + words.length * 0.12 + 0.2, ease }}
+          transition={{ duration: 0.9, delay: after + 0.2, ease }}
         >
-          <Link to="about" smooth duration={700} offset={-80} className="btn btn-gold">
-            {t("hero.cta_about")}
+          <Link to={button.to} className="btn btn-gold">
+            {button.label}
           </Link>
-          <Link to="contact" smooth duration={700} offset={-80} className="btn btn-ghost">
-            {t("hero.cta_contact")}
-          </Link>
+          {link && (
+            <Link to={link.to} className="hero-link">
+              {link.label} <span aria-hidden="true">→</span>
+            </Link>
+          )}
         </motion.div>
       </motion.div>
       <div className="hero-scroll" aria-hidden="true"><span /></div>

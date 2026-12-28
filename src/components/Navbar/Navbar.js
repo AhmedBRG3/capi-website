@@ -1,20 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-scroll";
-import { useTranslation } from "react-i18next";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import "./Navbar.css";
 import logo1 from "../../assets/logo1.webp";
-
-const labels = {
-  en: { about: "About", sectors: "Our Sectors", companies: "Our Companies", contact: "Contact Us" },
-  ar: { about: "من نحن", sectors: "قطاعاتنا", companies: "شركاتنا", contact: "اتصل بنا" },
-};
+import { nav } from "../../content/site";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { i18n } = useTranslation();
-  const isAr = i18n.language === "ar";
-  const L = labels[isAr ? "ar" : "en"];
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 40);
@@ -23,28 +16,30 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const toggleLanguage = () => i18n.changeLanguage(isAr ? "en" : "ar");
-  const close = () => setOpen(false);
+  // Close the mobile menu after every page change
+  useEffect(() => setOpen(false), [pathname]);
+
+  const isActive = (item) => item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
 
   return (
-    <nav className={`navbar ${isScrolled ? "scrolled" : ""} ${open ? "open" : ""}`}>
-      <Link className="logo" to="hero" smooth duration={500} offset={-100} onClick={close}>
-        <img src={logo1} alt="CAPI Logo" />
+    <nav className={`navbar ${isScrolled ? "scrolled" : ""} ${open ? "open" : ""}`} aria-label="Main">
+      <Link className="logo" to="/" aria-label="CAPI Group home">
+        <img src={logo1} alt="CAPI Global" />
       </Link>
 
       <ul className="nav-links">
-        {["about", "sectors", "companies", "contact"].map((k) => (
-          <li key={k}>
-            <Link to={k} smooth duration={600} offset={-80} onClick={close}>
-              {L[k]}
-            </Link>
+        {nav.map((item) => (
+          <li key={item.to}>
+            <NavLink to={item.to} className={isActive(item) ? "active" : ""}>
+              {item.label}
+            </NavLink>
           </li>
         ))}
       </ul>
 
-      <button className="lang-btn" onClick={toggleLanguage} aria-label="Switch language">
-        {isAr ? "English" : "العربية"}
-      </button>
+      <Link to="/contact/" className="nav-cta">
+        Tell Us Your Stage
+      </Link>
       <button
         className="burger"
         onClick={() => setOpen(!open)}
