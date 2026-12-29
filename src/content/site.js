@@ -1,7 +1,7 @@
 // All page text for the CAPI Group site, taken from "CAPI Group website content.pdf".
 // SEO titles and descriptions live in routes.json (also read by scripts/seo.js).
 
-export const EMAIL = "info@capi.group";
+export const EMAIL = "info@capi-global.com";
 export const TAGLINE = "Different expertise. One shared vision.";
 
 export const nav = [
@@ -15,7 +15,7 @@ export const whatWeDo = {
   eyebrow: "What We Do",
   title: "Three specialist brands, one for each stage of your business",
   intro:
-    "CAPI Group brings together three specialist brands: Founders for business setup, Nexus for business solutions, and Nova for business growth.",
+    "CAPI Group brings together three specialist brands: Founders for business setup, Nexus for business solutions, and Nova for marketing & advertising.",
 };
 
 export const stages = [
@@ -46,7 +46,7 @@ export const home = {
   hero: {
     title: "Start, run, and grow your business in Egypt, Saudi Arabia, and the UAE.",
     intro:
-      "CAPI Group brings together three specialist brands: Founders for business setup, Nexus for business solutions, and Nova for business growth.",
+      "CAPI Group brings together three specialist brands: Founders for business setup, Nexus for business solutions, and Nova for marketing & advertising.",
     button: { label: "Tell Us Your Stage", to: "/contact/" },
     link: { label: "Not sure what your business needs?", to: "/contact/?stage=not-sure" },
   },
@@ -123,7 +123,7 @@ export const whoWeAre = {
   title: "Built around the life of a business",
   paragraphs: [
     "Every business passes through stages: it starts, it needs to run well, and then it grows. Each stage calls for different expertise.",
-    "CAPI Group works across Egypt, Saudi Arabia, and the UAE, and is organized around those stages. Founders handles business setup, Nexus handles business solutions, and Nova handles business growth.",
+    "CAPI Group works across Egypt, Saudi Arabia, and the UAE, and is organized around those stages. Founders handles business setup, Nexus handles business solutions, and Nova for marketing & advertising.",
   ],
   pillars: [
     {
@@ -347,5 +347,11 @@ export const contact = {
   ],
   button: "Send My Message",
   detailsTitle: "Contact details",
-  soon: ["Phone number", "Addresses in Egypt, Saudi Arabia and the UAE", "Our reply time"],
+  // tel is the number in international form, used for the click-to-call link.
+  phones: [
+    { country: "UAE", number: "+971 58 586 2261", tel: "+971585862261" },
+    { country: "KSA", number: "+966 56 527 2866", tel: "+96656527266" },
+    { country: "Egypt", number: "0129 991 1032", tel: "+201299911032" },
+  ],
+  soon: ["Addresses in Egypt, Saudi Arabia and the UAE", "Our reply time"],
 };

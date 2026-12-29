@@ -109,6 +109,13 @@ const Contact = () => {
           <aside className="contact-aside">
             <h2 className="sub-heading">{contact.detailsTitle}</h2>
             <a className="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <ul className="contact-phones">
+              {contact.phones.map((p) => (
+                <li key={p.country}>
+                  <span>{p.country}:</span> <a href={`tel:${p.tel}`}>{p.number}</a>
+                </li>
+              ))}
+            </ul>
             <ComingSoon text={contact.soon.join(" · ")} />
           </aside>
         </div>

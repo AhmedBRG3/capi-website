@@ -5,7 +5,7 @@
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
-const TO_EMAIL   = 'info@capi.group';
+const TO_EMAIL   = 'info@capi-global.com';
 const FROM_EMAIL = 'no-reply@capi-global.com';
 const FROM_NAME  = 'CAPI Group website';
 const WAIT_SECONDS = 30;
